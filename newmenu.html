@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habesha Taste - Ethiopian Cuisine</title>
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f3e9;
+            color: #3a3226;
+        }
+
+        .button {
+            background-color: #d4af37;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            margin: 5px;
+        }
+
+        .button:hover {
+            background-color: #b8941f;
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 0;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 2px 7px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .logo span {
+            color: #d4af37;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #d4af37;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .nav-list {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-item {
+            position: relative;
+        }
+
+        .nav-link {
+            color: #3a3226;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background-color: rgba(58, 50, 38, 0.1);
+        }
+
+        .nav-link.active {
+            background-color: #3a3226;
+            color: #f5f3e9;
+        }
+
+        /* Menu Content */
+        .menu-content {
+            display: none;
+            padding: 30px 0;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .menu-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .category-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            color: #3a3226;
+            position: relative;
+        }
+
+        .category-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background-color: #d4af37;
+            margin: 10px auto;
+        }
+
+        .dishes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .dish-card {
+            background-color: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .dish-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .dish-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .dish-info {
+            padding: 20px;
+        }
+
+        .dish-name {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #3a3226;
+        }
+
+        .dish-description {
+            color: #6c757d;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .dish-price {
+            font-weight: bold;
+            color: #d4af37;
+            font-size: 1.2rem;
+        }
+
+        /* Order Sidebar */
+        .order-sidebar {
+            position: fixed;
+            right: -400px;
+            top: 0;
+            width: 400px;
+            height: 100vh;
+            background-color: #fff;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .order-sidebar.active {
+            right: 0;
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .close-order {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .order-item-info {
+            flex-grow: 1;
+        }
+
+        .order-item-name {
+            font-weight: bold;
+        }
+
+        .order-item-price {
+            color: #d4af37;
+        }
+
+        .order-item-quantity {
+            display: flex;
+            align-items: center;
+            margin-top: 5px;
+        }
+
+        .quantity-btn {
+            background-color: #f5f3e9;
+            border: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-value {
+            margin: 0 10px;
+        }
+
+        .order-total {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #d4af37;
+            text-align: right;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .clear-order {
+            background-color: #f5f3e9;
+            color: #3a3226;
+            border: 1px solid #3a3226;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .clear-order:hover {
+            background-color: #e8e4d6;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #3a3226;
+            color: #f5f3e9;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+
+        .footer-text {
+            margin-bottom: 15px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            color: #f5f3e9;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-link:hover {
+            color: #d4af37;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-list {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .dishes-container {
+                grid-template-columns: 1fr;
+            }
+
+            .order-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1 class="logo">Habesha <span>Taste</span></h1>
+            <p>Selam Ethiopian Restaurant</p>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul class="nav-list">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-target="all">All</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-target="breakfast">Breakfast</a>
+                </li>
+               
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-target="vegetarian">Vegetarian</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-target="drinks">Drinks</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-target="desserts">Desserts</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" id="your-order-btn">Your Order</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Menu Content -->
+    <div class="container">
+        <!-- All Section -->
+        <section id="all" class="menu-content active">
+            <h2 class="category-title">All Menu Items</h2>
+            <div class="dishes-container">
+                <!-- Breakfast items will be shown here when All is selected -->
+            </div>
+        </section>
+
+        <!-- Breakfast Section -->
+        <section id="breakfast" class="menu-content">
+            <h2 class="category-title">Breakfast</h2>
+            <div class="dishes-container">
+                <div class="dish-card">
+                    <img src="C:\Users\admin\Downloads\Telegram Desktop\photo_2025-10-18_16-25-12.jpg"alt="Doro Wat spicy chicken stew with hard-boiled eggs served on injera" class="dish-image">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Doro Wat</h3>
+                        <p class="dish-description">Spicy chicken stew with berbere sauce, onions, and hard-boiled eggs, Ethiopia's national dish.</p>
+                        <p class="dish-price">$15.99</p>
+                        <button class="button add-to-cart" data-name="Doro Wat" data-price="15.99">Add to Order</button>
+                    </div>
+                </div>
+                <div class="dish-card">
+                    <img src="C:\Users\admin\Desktop\projects\p5.jpg" alt="Tibs dish with sauteed beef strips, onions, and peppers" class="dish-image">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Tibs</h3>
+                        <p class="dish-description">Sautéed beef strips with onions, peppers, rosemary, and spices, served with injera.</p>
+                        <p class="dish-price">$14.50</p> 
+                        <button class="button add-to-cart" data-name="Tibs" data-price="14.50">Add to Order</button>
+                    </div>
+                </div>
+                <div class="dish-card">
+                    <img src="C:\Users\admin\Desktop\projects\p4.jpg"alt="Tibs dish with sauteed beef strips, onions, and peppers" class="dish-image">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Ful</h3>
+                        <p class="dish-description">Slow-cooked fava beans with spices, served with bread.</p>
+                        <p class="dish-price">$10.99</p>
+                        <button class="button add-to-cart" data-name="Ful" data-price="10.99">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vegetarian Section -->
+        <section id="vegetarian" class="menu-content">
+            <h2 class="category-title">Vegetarian</h2>
+            <div class="dishes-container">
+                <div class="dish-card">
+                    <img src="C:\Users\admin\Downloads\Telegram Desktop\photo_2025-10-18_16-25-18.jpg" alt="Misir Wat spicy lentil stew" class="dish-image">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Misir Wat</h3>
+                        <p class="dish-description">Spicy red lentil stew cooked with berbere and spices.</p>
+                        <p class="dish-price">$12.99</p>
+                        <button class="button add-to-cart" data-name="Misir Wat" data-price="12.99">Add to Order</button>
+                    </div>
+                </div>
+                <div class="dish-card">
+                    <img src="C:\Users\admin\Desktop\projects\p4.jpg" alt="Shiro Wat chickpea stew" class="dish-image">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Shiro Wat</h3>
+                        <p class="dish-description">Chickpea flour stew with onions, garlic, and berbere spice.</p>
+                        <p class="dish-price">$11.50</p>
+                        <button class="button add-to-cart" data-name="Shiro Wat" data-price="11.50">Add to Order</button>
+                    </div>
+                </div>
+                <div class="dish-card">
+                    <img src="C:\Users\admin\Downloads\Telegram Desktop\photo_2025-10-18_16-25-15.jpg" alt="Gomen collard greens" class="dish-image">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Gomen</h3>
+                        <p class="dish-description">Collard greens cooked with onions, garlic, and spices.</p>
+                        <p class="dish-price">$10.99</p>
+                        <button class="button add-to-cart" data-name="Gomen" data-price="10.99">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Drinks Section -->
+        <section id="drinks" class="menu-content">
+            <h2 class="category-title">Drinks</h2>
+            <div class="dishes-container">
+                <div class="dish-card">
+                    <img src="C:\Users\admin\Desktop\projects\p6.jpg" alt="Ethiopian coffee ceremony" class="dish-image">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Ethiopian Coffee</h3>
+                        <p class="dish-description">Traditional Ethiopian coffee served with incense.</p>
+                        <p class="dish-price">$4.99</p>
+                        <button class="button add-to-cart" data-name="Ethiopian Coffee" data-price="4.99">Add to Order</button>
+                    </div>
+                </div>
+                <div class="dish-card">
+                    <img src="C:\Users\admin\Desktop\projects\ET_Amhara_asv2018-02_img077_Lake_Tana_at_Bahir_Dar.jpg" alt="Tej honey wine" class="dish-image">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Tej</h3>
+                        <p class="dish-description">Traditional Ethiopian honey wine with a sweet taste.</p>
+                        <p class="dish-price">$7.50</p>
+                        <button class="button add-to-cart" data-name="Tej" data-price="7.50">Add to Order</button>
+                    </div>
+                </div>
+                <div class="dish-card">
+                    <img src="C:\Users\admin\Desktop\projects\78.jpg" alt="Shai tea" class="dish-image">
+                    <div class="dish-info">
+                        <h3 class="dish-name">tela</h3>
+                        <p class="dish-description">Ethiopian  tradishinal drink tela .</p>
+                        <p class="dish-price">$3.50</p>
+                        <button class="button add-to-cart" data-name="Shai" data-price="3.50">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Desserts Section -->
+        <section id="desserts" class="menu-content">
+            <h2 class="category-title">Desserts</h2>
+            <div class="dishes-container">
+                <div class="dish-card">
+                    <img src="C:\Users\admin\Downloads\Telegram Desktop\photo_2025-10-18_16-25-21.jpg" alt="Baklava pastry" class="dish-image">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Baklava</h3>
+                        <p class="dish-description">Sweet pastry made of layers of filo filled with nuts and honey.</p>
+                        <p class="dish-price">$5.99</p>
+                        <button class="button add-to-cart" data-name="Baklava" data-price="5.99">Add to Order</button>
+                    </div>
+                </div>
+                <div class="dish-card">
+                    <img src="C:\Users\admin\Downloads\Telegram Desktop\photo_2025-10-18_16-25-24.jpg" alt="Ambasha bread" class="dish-image">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Ambasha</h3>
+                        <p class="dish-description">Sweet Ethiopian bread with hints of cardamom and nutmeg.</p>
+                        <p class="dish-price">$4.50</p>
+                        <button class="button add-to-cart" data-name="Ambasha" data-price="4.50">Add to Order</button>
+                    </div>
+                </div>
+                <div class="dish-card">
+                    <img src="C:\Users\admin\Downloads\Telegram Desktop\photo_2025-10-18_16-25-28.jpg" alt="Firfir sweet pastry" class="dish-image">
+                    <div class="dish-info">
+                        <h3 class="dish-name">Firfir</h3>
+                        <p class="dish-description">Shredded injera mixed with honey, butter, and spices.</p>
+                        <p class="dish-price">$6.50</p>
+                        <button class="button add-to-cart" data-name="Firfir" data-price="6.50">Add to Order</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Order Sidebar -->
+    <div class="order-sidebar">
+        <div class="order-header">
+            <h2>Your Order</h2>
+            <button class="close-order">×</button>
+        </div>
+        <div class="order-items">
+            <!-- Order items will be dynamically added here -->
+        </div>
+        <div class="order-total">
+            Total: $<span id="order-total-amount">0.00</span>
+        </div>
+        <button class="clear-order">Clear Order</button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="footer-text">Experience the authentic flavors of Ethiopia</p>
+            <p class="footer-text">Open Daily: 11:00 AM - 10:00 PM</p>
+            <div class="social-links">
+                <a href="#" class="social-link">Facebook</a>
+                <a href="#" class="social-link">Instagram</a>
+                <a href="#" class="social-link">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const menuContents = document.querySelectorAll('.menu-content');
+            const yourOrderBtn = document.getElementById('your-order-btn');
+            const orderSidebar = document.querySelector('.order-sidebar');
+            const closeOrderBtn = document.querySelector('.close-order');
+            const clearOrderBtn = document.querySelector('.clear-order');
+            const orderItemsContainer = document.querySelector('.order-items');
+            const orderTotalAmount = document.getElementById('order-total-amount');
+            const addToCartButtons = document.querySelectorAll('.add-to-cart');
+            const allSection = document.getElementById('all');
+            const allDishesContainer = allSection.querySelector('.dishes-container');
+
+            // Initialize cart
+            let cart = [];
+
+            // Navigation functionality
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all links and contents
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    menuContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Add active class to clicked link
+                    this.classList.add('active');
+                    
+                    // Show corresponding content
+                    const targetId = this.getAttribute('data-target');
+                    
+                    if (targetId === 'all') {
+                        showAllItems();
+                        allSection.classList.add('active');
+                    } else {
+                        document.getElementById(targetId).classList.add('active');
+                    }
+                });
+            });
+
+            // Show all menu items in the All section
+            function showAllItems() {
+                // Clear the all section
+                allDishesContainer.innerHTML = '';
+                
+                // Get all dish cards from all sections
+                const allDishCards = [];
+                menuContents.forEach(section => {
+                    if (section.id !== 'all') {
+                        const dishCards = section.querySelectorAll('.dish-card');
+                        dishCards.forEach(card => {
+                            allDishCards.push(card.cloneNode(true));
+                        });
+                    }
+                });
+                
+                // Add all dish cards to the All section
+                allDishCards.forEach(card => {
+                    allDishesContainer.appendChild(card);
+                });
+                
+                // Reattach event listeners to the new buttons
+                const newAddToCartButtons = allDishesContainer.querySelectorAll('.add-to-cart');
+                newAddToCartButtons.forEach(button => {
+                    button.addEventListener('click', addToCartHandler);
+                });
+            }
+
+            // Order sidebar functionality
+            yourOrderBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                orderSidebar.classList.add('active');
+            });
+
+            closeOrderBtn.addEventListener('click', function() {
+                orderSidebar.classList.remove('active');
+            });
+
+            // Add to cart functionality
+            function addToCartHandler() {
+                const name = this.getAttribute('data-name');
+                const price = parseFloat(this.getAttribute('data-price'));
+                
+                // Check if item already exists in cart
+                const existingItem = cart.find(item => item.name === name);
+                
+                if (existingItem) {
+                    existingItem.quantity += 1;
+                } else {
+                    cart.push({
+                        name: name,
+                        price: price,
+                        quantity: 1
+                    });
+                }
+                
+                updateOrderDisplay();
+                orderSidebar.classList.add('active');
+            }
+
+            // Attach event listeners to all add to cart buttons
+            addToCartButtons.forEach(button => {
+                button.addEventListener('click', addToCartHandler);
+            });
+
+            // Update order display
+            function updateOrderDisplay() {
+                // Clear the order items container
+                orderItemsContainer.innerHTML = '';
+                
+                let total = 0;
+                
+                // Add each item to the order display
+                cart.forEach((item, index) => {
+                    const itemTotal = item.price * item.quantity;
+                    total += itemTotal;
+                    
+                    const orderItem = document.createElement('div');
+                    orderItem.className = 'order-item';
+                    orderItem.innerHTML = `
+                        <div class="order-item-info">
+                            <div class="order-item-name">${item.name}</div>
+                            <div class="order-item-price">$${item.price.toFixed(2)} each</div>
+                            <div class="order-item-quantity">
+                                <button class="quantity-btn decrease-quantity" data-index="${index}">-</button>
+                                <span class="quantity-value">${item.quantity}</span>
+                                <button class="quantity-btn increase-quantity" data-index="${index}">+</button>
+                            </div>
+                        </div>
+                        <div>$${itemTotal.toFixed(2)}</div>
+                    `;
+                    
+                    orderItemsContainer.appendChild(orderItem);
+                });
+                
+                // Update total
+                orderTotalAmount.textContent = total.toFixed(2);
+                
+                // Attach event listeners to quantity buttons
+                const decreaseButtons = document.querySelectorAll('.decrease-quantity');
+                const increaseButtons = document.querySelectorAll('.increase-quantity');
+                
+                decreaseButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        if (cart[index].quantity > 1) {
+                            cart[index].quantity -= 1;
+                        } else {
+                            cart.splice(index, 1);
+                        }
+                        updateOrderDisplay();
+                    });
+                });
+                
+                increaseButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        cart[index].quantity += 1;
+                        updateOrderDisplay();
+                    });
+                });
+            }
+
+            // Clear order functionality
+            clearOrderBtn.addEventListener('click', function() {
+                cart = [];
+                updateOrderDisplay();
+            });
+
+            // Initialize the All section
+            showAllItems();
+        });
+    </script>
+</body>
+</html>
